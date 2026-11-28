@@ -1,1 +1,1 @@
-New monthly trend chart on the dashboard: income and expenses for the last 12 months, with the selected month highlighted. Months without transactions are shown too, so gaps are easy to spot.
+With the demo account, the Security screen no longer offers "Sign out of all devices": the account is shared, and the screen explains why.
