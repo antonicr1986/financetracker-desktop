@@ -43,6 +43,8 @@ public partial class MfaViewModel : ObservableObject, IDisposable
     [NotifyPropertyChangedFor(nameof(IsChangingPassword))]
     [NotifyPropertyChangedFor(nameof(ShowAction))]
     [NotifyPropertyChangedFor(nameof(ShowMfaUnavailable))]
+    [NotifyPropertyChangedFor(nameof(ShowSignOutEverywhere))]
+    [NotifyPropertyChangedFor(nameof(ShowDemoSignOutNotice))]
     private MfaStep step = MfaStep.Idle;
 
     /// <summary>"Olvidar todos los dispositivos": solo con el MFA activo y sin otro paso abierto.</summary>
@@ -67,6 +69,16 @@ public partial class MfaViewModel : ObservableObject, IDisposable
     public bool ShowAction => IsIdle && (IsEnabled || HasPassword);
 
     public bool ShowMfaUnavailable => IsIdle && !IsEnabled && !HasPassword;
+
+    /// <summary>
+    /// La cuenta demo es compartida: la API no deja cerrar sus sesiones (403
+    /// demo_account), asi que no se ofrece el boton y se explica por que.
+    /// </summary>
+    public bool IsDemo => string.Equals(session.User?.Email, LoginViewModel.DemoEmail, StringComparison.OrdinalIgnoreCase);
+
+    public bool ShowSignOutEverywhere => IsIdle && !IsDemo;
+
+    public bool ShowDemoSignOutNotice => IsIdle && IsDemo;
 
     public string PasswordDescription =>
         localizer.T(HasPassword ? "password.description" : "apiError.password_not_available");

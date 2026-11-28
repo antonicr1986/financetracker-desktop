@@ -176,4 +176,43 @@ public class MfaViewModelTests
         Assert.True(session.IsActive);
         Assert.NotEqual("", vm.ErrorMessage);
     }
+
+    private static Session DemoSession()
+    {
+        var session = new Session();
+        session.Start(new LoginResponse("jwt", DateTime.UtcNow.AddHours(1),
+            new UserInfo(1, "Demo", LoginViewModel.DemoEmail, HasPassword: false)));
+        return session;
+    }
+
+    [Fact]
+    public void DemoAccount_HidesSignOutEverywhere_AndExplainsWhy()
+    {
+        var vm = new MfaViewModel(new FakeMfaService(), DemoSession(), new Localizer(AppLanguage.Es), new FakeDialogService());
+
+        Assert.False(vm.ShowSignOutEverywhere);
+        Assert.True(vm.ShowDemoSignOutNotice);
+    }
+
+    [Fact]
+    public void OtherAccounts_KeepSignOutEverywhere()
+    {
+        var vm = new MfaViewModel(new FakeMfaService(), ActiveSession(), new Localizer(AppLanguage.Es), new FakeDialogService());
+
+        Assert.True(vm.ShowSignOutEverywhere);
+        Assert.False(vm.ShowDemoSignOutNotice);
+    }
+
+    [Fact]
+    public async Task SignOutEverywhere_ExplainsTheDemoAccount_WhenTheApiAnswersDemoAccount()
+    {
+        var mfa = new FakeMfaService { RevokeError = new ApiException(ApiException.DemoAccount) };
+        var session = ActiveSession();
+        var vm = new MfaViewModel(mfa, session, new Localizer(AppLanguage.Es), new FakeDialogService());
+
+        await vm.SignOutEverywhereCommand.ExecuteAsync(null);
+
+        Assert.True(session.IsActive);
+        Assert.Equal("La cuenta demo es compartida: no se pueden cerrar sus sesiones", vm.ErrorMessage);
+    }
 }

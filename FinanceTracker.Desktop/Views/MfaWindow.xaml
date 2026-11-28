@@ -133,13 +133,18 @@
 
                 <!-- Cerrar sesion en todos los dispositivos: independiente del MFA. -->
                 <StackPanel Margin="0,32,0,0"
-                            Visibility="{Binding IsIdle, Converter={StaticResource BoolToVisibility}}">
+                            Visibility="{Binding ShowSignOutEverywhere, Converter={StaticResource BoolToVisibility}}">
                     <TextBlock Text="{DynamicResource security.signOutEverywhereHelp}" Style="{StaticResource MutedText}"
                                TextWrapping="Wrap" Margin="0,0,0,8" />
                     <Button Content="{DynamicResource security.signOutEverywhere}"
                             Command="{Binding SignOutEverywhereCommand}"
                             Foreground="{DynamicResource Brush.Error}" Padding="0,9" />
                 </StackPanel>
+
+                <!-- Cuenta demo: compartida, no se pueden cerrar sus sesiones. -->
+                <TextBlock Text="{DynamicResource apiError.demo_account}" Style="{StaticResource MutedText}"
+                           TextWrapping="Wrap" Margin="0,32,0,0"
+                           Visibility="{Binding ShowDemoSignOutNotice, Converter={StaticResource BoolToVisibility}}" />
 
                 <TextBlock Text="{Binding ErrorMessage}" Foreground="{DynamicResource Brush.Error}"
                            TextWrapping="Wrap" Margin="0,12,0,0" />
