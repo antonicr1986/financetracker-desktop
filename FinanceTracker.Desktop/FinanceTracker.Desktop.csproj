@@ -35,7 +35,7 @@
     <!-- Inicio de sesion con Google en apps de escritorio (navegador + puerto local). -->
     <PackageReference Include="Google.Apis.Auth" Version="1.78.0" />
     <!-- QR del MFA, generado en el equipo (sin servicios externos). -->
-    <PackageReference Include="QRCoder" Version="1.8.1" />
+    <PackageReference Include="QRCoder" Version="1.9.0" />
   </ItemGroup>
 
   <ItemGroup>
